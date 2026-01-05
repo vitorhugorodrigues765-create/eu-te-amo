@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Para Você ❤️</title>
+    <title>Para Luise ❤️</title>
     <style>
         body {
             background: linear-gradient(135deg, #ff9a9e, #fad0c4);
@@ -10,43 +10,117 @@
             text-align: center;
             padding: 50px;
             color: #fff;
+            overflow: hidden;
         }
         .card {
             background: rgba(255, 255, 255, 0.2);
             padding: 40px;
             border-radius: 20px;
-            max-width: 600px;
+            max-width: 650px;
             margin: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
         }
         h1 {
-            font-size: 48px;
+            font-size: 46px;
+            margin-bottom: 20px;
         }
         p {
             font-size: 22px;
+            line-height: 1.5;
+        }
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            background-color: #ff5e78;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff2e55;
+        }
+        .surprise {
+            display: none;
+            margin-top: 25px;
+            font-size: 26px;
+            font-weight: bold;
+            animation: fadeIn 2s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         .heart {
-            font-size: 60px;
-            animation: pulse 1.5s infinite;
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            animation: fall linear forwards;
         }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
         }
     </style>
 </head>
 <body>
     <div class="card">
-        <h1>EU TE AMO ❤️</h1>
+        <h1>Luise, eu te amo ❤️</h1>
+
         <p>
-            Se você chegou até aqui, é porque eu queria te dizer uma coisa simples,
-            mas que vem do fundo do meu coração.
+            Eu fiz esse cantinho só pra te lembrar
+            do quanto você é importante pra mim.
         </p>
+
         <p>
-            Você é muito especial pra mim. Obrigado por existir,
-            por me fazer sorrir e por estar comigo. 💕
+            Você é meu sorriso fácil, meu pensamento diário
+            e a melhor parte dos meus dias. 💕
         </p>
-        <div class="heart">💖</div>
+
+        <button onclick="mostrarSurpresa()">
+            Clique para uma surpresa 💖
+        </button>
+
+        <div class="surprise" id="surpresa">
+            Você é o amor da minha vida, Luise 💗<br>
+            Obrigado por existir ❤️
+        </div>
+
+        <p style="margin-top:30px;">
+            Com todo meu amor,<br>
+            <strong>Vitor</strong>
+        </p>
     </div>
+
+    <script>
+        function mostrarSurpresa() {
+            document.getElementById("surpresa").style.display = "block";
+
+            for (let i = 0; i < 30; i++) {
+                criarCoracao();
+            }
+        }
+
+        function criarCoracao() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerText = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
 </body>
 </html>
+
+
